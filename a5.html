@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>String Reverser</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Reverse a String</h1>
+    <input type="text" id="stringInput" placeholder="Enter a string">
+    <button onclick="reverseString()">Reverse</button>
+    <div id="result"></div>
+
+    <script>
+        function reverseString() {
+            let str = document.getElementById("stringInput").value;
+
+            if (str === "") {
+                document.getElementById("result").innerHTML = "Please enter a string.";
+                return;
+            }
+
+            let reversed = str.split("").reverse().join("");
+            document.getElementById("result").innerHTML = "Reversed: " + reversed;
+        }
+    </script>
+
+</body>
+</html>

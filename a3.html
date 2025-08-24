@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Largest Number Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f8f9fa;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        input, button {
+            padding: 8px;
+            margin-top: 10px;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 10px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Find Largest Number</h2>
+        <input type="text" id="arrayInput" placeholder="Enter numbers (e.g. 5,8,2,9,3)">
+        <br>
+        <button onclick="findLargest()">Find Largest</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function findLargestNumber(arr) {
+            return Math.max(...arr);
+        }
+
+        function findLargest() {
+            let numbers = document.getElementById("arrayInput").value
+                .split(",")
+                .map(Number);
+            
+            let largest = findLargestNumber(numbers);
+            document.getElementById("result").innerHTML = "Largest Number: " + largest;
+        }
+    </script>
+
+</body>
+</html>

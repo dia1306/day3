@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome Message</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome Message Generator</h1>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <button onclick="showMessage()">Show Message</button>
+    <div id="result"></div>
+
+    <script>
+        function showMessage() {
+            const name = document.getElementById("nameInput").value.trim();
+
+            if (name === "") {
+                document.getElementById("result").innerHTML = "Please enter your name.";
+                return;
+            }
+
+            const msg = `Hello ${name}, welcome!`; // Template literal
+            document.getElementById("result").innerHTML = msg;
+        }
+    </script>
+
+</body>
+</html>

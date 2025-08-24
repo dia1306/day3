@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Even Numbers Filter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Find Even Numbers</h1>
+    <input type="text" id="arrayInput" placeholder="Enter numbers (e.g. 1,2,3,4)">
+    <button onclick="getEvenNumbers()">Get Evens</button>
+    <div id="result"></div>
+
+    <script>
+        function getEvenNumbers() {
+            let numbers = document.getElementById("arrayInput").value
+                .split(",")
+                .map(Number); // Convert to numbers
+
+            const evenNumbers = numbers.filter(num => num % 2 === 0);
+
+            document.getElementById("result").innerHTML = 
+                "Even Numbers: [" + evenNumbers.join(", ") + "]";
+        }
+    </script>
+
+</body>
+</html>

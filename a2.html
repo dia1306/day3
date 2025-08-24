@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array Sum Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 15px;
+            background-color: #f4f4f4;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid #333;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sum of Array</h1>
+    <input type="text" id="arrayInput" placeholder="Enter numbers (e.g. 1,2,3)">
+    <button onclick="showSum()">Calculate Sum</button>
+    <div id="result"></div>
+
+    <script>
+        // Function to calculate sum
+        const sumArray = arr => arr.reduce((total, num) => total + num, 0);
+
+        function showSum() {
+            const numbers = document.getElementById("arrayInput").value
+                .split(",")
+                .map(Number); // Convert to numbers
+
+            if (numbers.some(isNaN)) {
+                document.getElementById("result").innerHTML = "Please enter valid numbers.";
+                return;
+            }
+
+            const sum = sumArray(numbers);
+            document.getElementById("result").innerHTML = `Sum: ${sum}`;
+        }
+    </script>
+
+</body>
+</html>
